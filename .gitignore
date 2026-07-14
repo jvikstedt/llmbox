@@ -1,0 +1,15 @@
+# Model files (large GGUF binaries)
+models/
+
+# SSL certificates (contains private keys!)
+certs/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+*.log

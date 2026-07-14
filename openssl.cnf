@@ -1,0 +1,17 @@
+[req]
+default_bits = 2048
+prompt = no
+distinguished_name = dn
+x509_extensions = v3_ext
+
+[dn]
+CN = localhost
+
+[v3_ext]
+subjectAltName = @alt_names
+
+[alt_names]
+# Update these to match your server's IP / hostname
+# IP.1 = 192.168.1.x
+# DNS.1 = your-domain.local
+IP.1 = 127.0.0.1
