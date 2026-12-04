@@ -18,7 +18,7 @@ services:
       # - LLAMA_ARG_N_GPU_LAYERS=999
       # - LLAMA_ARG_CHAT_TEMPLATE_KWARGS={"reasoning_effort":"low"}
       LLAMA_ARG_ALIAS: local-model
-      LLAMA_ARG_MODEL: /models/Qwen3.8-27B-UD-Q4_K_XL.gguf
+      LLAMA_ARG_MODEL: /models/Qwen3.8-27B-UD-Q4_K_XL_new.gguf
       LLAMA_ARG_CTX_SIZE: "80000"
       LLAMA_ARG_FLASH_ATTN: "on"
       LLAMA_ARG_LOAD_MODE: mmap
@@ -28,8 +28,17 @@ services:
       LLAMA_ARG_JINJA: "true"
       LLAMA_ARG_REASONING_PRESERVE: "true"
       LLAMA_ARG_DEVICE: ROCm0
-      LLAMA_ARG_N_GPU_LAYERS: "999"
-      LLAMA_ARG_CHAT_TEMPLATE_KWARGS: '{"reasoning_effort":"low"}'
+      LLAMA_ARG_N_GPU_LAYERS: "all"
+      LLAMA_ARG_CHAT_TEMPLATE_KWARGS: '{"reasoning_effort":"medium"}'
+      LLAMA_ARG_REASONING_EFFORT: "medium"
+      LLAMA_ARG_TEMP: 1.0
+      LLAMA_ARG_TOP_P: 0.95
+      LLAMA_ARG_TOP_K: 20
+      LLAMA_ARG_MIN_P: 0.0
+      LLAMA_ARG_PRESENCE_PENALTY: 0.0
+      LLAMA_ARG_REPEAT_PENALTY: 1.0
+      # LLAMA_ARG_BATCH: "2048"
+      # LLAMA_ARG_UBATCH: "512"
     volumes:
       - ./models:/models
     networks:
