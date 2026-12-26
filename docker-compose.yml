@@ -1,6 +1,6 @@
 services:
   phi:
-    image: ghcr.io/ggml-org/llama.cpp:server-rocm
+    image: ghcr.io/ggml-org/llama.cpp:server-vulkan
     environment:
       # - LLAMA_ARG_ALIAS=local-model
       # - LLAMA_ARG_MODEL=/models/Qwen3.8-27B-UD-Q4_K_XL.gguf
@@ -17,28 +17,96 @@ services:
       # - LLAMA_ARG_DEVICE=ROCm0
       # - LLAMA_ARG_N_GPU_LAYERS=999
       # - LLAMA_ARG_CHAT_TEMPLATE_KWARGS={"reasoning_effort":"low"}
+      # -------
+      # LLAMA_ARG_ALIAS: local-model
+      # LLAMA_ARG_MODEL: /models/Qwen3.8-27B-UD-Q4_K_XL_new.gguf
+      # LLAMA_ARG_CTX_SIZE: "80000"
+      # LLAMA_ARG_FLASH_ATTN: "on"
+      # LLAMA_ARG_LOAD_MODE: mmap
+      # LLAMA_ARG_CACHE_TYPE_K: q8_0
+      # LLAMA_ARG_CACHE_TYPE_V: q8_0
+      # LLAMA_ARG_JINJA: "true"
+      # LLAMA_ARG_REASONING_PRESERVE: "true"
+      # LLAMA_ARG_DEVICE: ROCm0
+      # LLAMA_ARG_N_GPU_LAYERS: "all"
+      # LLAMA_ARG_CHAT_TEMPLATE_KWARGS: '{"reasoning_effort":"medium"}'
+      # LLAMA_ARG_REASONING_EFFORT: "medium"
+      # LLAMA_ARG_TEMP: 1.0
+      # LLAMA_ARG_TOP_P: 0.95
+      # LLAMA_ARG_TOP_K: 20
+      # LLAMA_ARG_MIN_P: 0.0
+      # LLAMA_ARG_PRESENCE_PENALTY: 0.0
+      # LLAMA_ARG_REPEAT_PENALTY: 1.0
+      ## LLAMA_ARG_N_PARALLEL: "1"
+      # ------------
+      # LLAMA_ARG_BATCH: "2048"
+      # LLAMA_ARG_UBATCH: "512"
+
+      # --------------------- qwen 4 35B A3B
+      # LLAMA_ARG_ALIAS: local-model
+      # LLAMA_ARG_MODEL: /models/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+      # LLAMA_ARG_CTX_SIZE: "180000"
+      # LLAMA_ARG_N_PARALLEL: "1"
+
+      # # Attention and KV cache
+      # LLAMA_ARG_FLASH_ATTN: "on"
+      # LLAMA_ARG_CACHE_TYPE_K: q8_0
+      # LLAMA_ARG_CACHE_TYPE_V: q8_0
+
+      # # Engram / PLE SSD-backed loading
+      # LLAMA_ARG_LOAD_MODE: mmap
+      # LLAMA_ARG_LAZY_MODE: "on"
+      # LLAMA_ARG_OVERRIDE_TENSOR: "per_layer_token_embd=CPU"
+
+      # # AMD GPU
+      # LLAMA_ARG_DEVICE: ROCm0
+      # LLAMA_ARG_N_GPU_LAYERS: "32"
+
+      # # Chat template
+      # LLAMA_ARG_JINJA: "true"
+      # LLAMA_ARG_REASONING_PRESERVE: "true"
+      # LLAMA_ARG_CHAT_TEMPLATE_KWARGS: '{"reasoning_effort":"low"}'
+
+      # # Sampling - Qwen4 thinking mode
+      # LLAMA_ARG_TEMP: "1.0"
+      # LLAMA_ARG_TOP_P: "0.95"
+      # LLAMA_ARG_TOP_K: "20"
+      # LLAMA_ARG_MIN_P: "0.0"
+      # LLAMA_ARG_PRESENCE_PENALTY: "0.0"
+      # LLAMA_ARG_REPEAT_PENALTY: "1.0"
+      # ----------------------------
+
+      # ------------ muse glimmer
       LLAMA_ARG_ALIAS: local-model
-      LLAMA_ARG_MODEL: /models/Qwen3.8-27B-UD-Q4_K_XL_new.gguf
-      LLAMA_ARG_CTX_SIZE: "80000"
+      LLAMA_ARG_MODEL: /models/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf
+      LLAMA_ARG_MMPROJ: /models/mmproj-Muse-Glimmer-1.5-30B-BF16.gguf
+      # Start conservatively
+      LLAMA_ARG_CTX_SIZE: "300000"
+      LLAMA_ARG_N_PARALLEL: "1"
+      # GPU
+      LLAMA_ARG_DEVICE: Vulkan0
+      LLAMA_ARG_N_GPU_LAYERS: "all"
       LLAMA_ARG_FLASH_ATTN: "on"
+      LLAMA_ARG_NO_MMPROJ_OFFLOAD: "true"
+      # Memory
       LLAMA_ARG_LOAD_MODE: mmap
       LLAMA_ARG_CACHE_TYPE_K: q8_0
       LLAMA_ARG_CACHE_TYPE_V: q8_0
-      # LLAMA_ARG_N_PARALLEL: "1"
+      LLAMA_ARG_UBATCH: "1024"
+      # Chat template
       LLAMA_ARG_JINJA: "true"
       LLAMA_ARG_REASONING_PRESERVE: "true"
-      LLAMA_ARG_DEVICE: ROCm0
-      LLAMA_ARG_N_GPU_LAYERS: "all"
-      LLAMA_ARG_CHAT_TEMPLATE_KWARGS: '{"reasoning_effort":"medium"}'
-      LLAMA_ARG_REASONING_EFFORT: "medium"
-      LLAMA_ARG_TEMP: 1.0
-      LLAMA_ARG_TOP_P: 0.95
-      LLAMA_ARG_TOP_K: 20
-      LLAMA_ARG_MIN_P: 0.0
-      LLAMA_ARG_PRESENCE_PENALTY: 0.0
-      LLAMA_ARG_REPEAT_PENALTY: 1.0
-      # LLAMA_ARG_BATCH: "2048"
-      # LLAMA_ARG_UBATCH: "512"
+      LLAMA_ARG_REASONING_EFFORT: high
+      # LLAMA_ARG_CHAT_TEMPLATE_KWARGS: '{"reasoning_effort":"high"}'
+      # Sampling (Meta recommended)
+      LLAMA_ARG_TEMP: "1.0"
+      LLAMA_ARG_TOP_P: "0.95"
+      LLAMA_ARG_TOP_K: "64"
+      # Other sampling
+      LLAMA_ARG_MIN_P: "0.0"
+      LLAMA_ARG_PRESENCE_PENALTY: "0.0"
+      LLAMA_ARG_REPEAT_PENALTY: "1.0"
+      # -----------------
     volumes:
       - ./models:/models
     networks:
@@ -48,12 +116,11 @@ services:
         soft: -1
         hard: -1
     devices:
-      - /dev/kfd:/dev/kfd
       - /dev/dri:/dev/dri
 
     group_add:
-      - video
-      - render
+      - "44" # video (host GID)
+      - "992" # render (host GID)
     # read_only: true
     # security_opt:
     #   - no-new-privileges:true
